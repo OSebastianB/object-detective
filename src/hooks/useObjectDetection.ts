@@ -32,6 +32,8 @@ export interface UseObjectDetectionResult {
   loadPhase: ModelLoadPhase
   slowBackend: boolean
   detections: Detection[]
+  /** Updated on every accepted inference (for overlay painting without React re-renders). */
+  detectionsRef: RefObject<readonly Detection[]>
   error: DetectionErrorInfo | null
   retry: () => void
   clearDetections: () => void
@@ -49,6 +51,7 @@ export function useObjectDetection({
   const [slowBackend, setSlowBackend] = useState(false)
   const [error, setError] = useState<DetectionErrorInfo | null>(null)
   const [detections, setDetections] = useState<Detection[]>([])
+  const detectionsRef = useRef<readonly Detection[]>([])
 
   const generationRef = useRef(0)
   const minScoreRef = useRef(minScore)
@@ -72,6 +75,7 @@ export function useObjectDetection({
   }, [])
 
   const clearDetections = useCallback(() => {
+    detectionsRef.current = []
     setDetections([])
   }, [])
 
@@ -141,6 +145,7 @@ export function useObjectDetection({
     }
 
     const publish = (next: Detection[]) => {
+      detectionsRef.current = next
       const now = performance.now()
       if (now - lastUiUpdateRef.current < UI_UPDATE_INTERVAL_MS && next.length > 0) {
         return
@@ -211,6 +216,7 @@ export function useObjectDetection({
     loadPhase,
     slowBackend,
     detections,
+    detectionsRef,
     error,
     retry,
     clearDetections,

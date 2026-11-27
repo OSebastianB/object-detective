@@ -1,4 +1,4 @@
-import { Camera, CameraOff, Pause, Play, RefreshCcw, Square } from 'lucide-react'
+import { Camera, CameraOff, Pause, Play, RefreshCcw, Square, Aperture } from 'lucide-react'
 import type { CameraStatus } from '../../services/cameraService.ts'
 import type { ModelStatus } from '../../types/detection.ts'
 import { Button } from '../ui/Button.tsx'
@@ -10,11 +10,14 @@ type CameraControlsProps = {
   isBusy: boolean
   canRetryCamera: boolean
   canRetryModel: boolean
+  canCapture: boolean
+  capturing: boolean
   onStart: () => void
   onPause: () => void
   onResume: () => void
   onStop: () => void
   onSwitch: () => void
+  onCapture: () => void
   onRetryCamera: () => void
   onRetryModel: () => void
 }
@@ -26,11 +29,14 @@ export function CameraControls({
   isBusy,
   canRetryCamera,
   canRetryModel,
+  canCapture,
+  capturing,
   onStart,
   onPause,
   onResume,
   onStop,
   onSwitch,
+  onCapture,
   onRetryCamera,
   onRetryModel,
 }: CameraControlsProps) {
@@ -44,6 +50,7 @@ export function CameraControls({
     status === 'initializing' ||
     (modelStatus === 'loading' && status !== 'error')
   const showSwitch = status === 'live' || status === 'paused'
+  const showCapture = (status === 'live' || status === 'paused') && modelStatus === 'ready'
   const showRetryCamera = status === 'error' && canRetryCamera
   const showRetryModel = modelStatus === 'error' && canRetryModel
 
@@ -67,6 +74,18 @@ export function CameraControls({
         <Button variant="primary" onClick={onResume} disabled={isBusy} aria-label="Resume camera preview">
           <Play aria-hidden="true" size={18} />
           Resume
+        </Button>
+      ) : null}
+
+      {showCapture ? (
+        <Button
+          variant="secondary"
+          onClick={onCapture}
+          disabled={!canCapture || isBusy || capturing}
+          aria-label="Capture snapshot"
+        >
+          <Aperture aria-hidden="true" size={18} />
+          {capturing ? 'Capturing…' : 'Capture Snapshot'}
         </Button>
       ) : null}
 

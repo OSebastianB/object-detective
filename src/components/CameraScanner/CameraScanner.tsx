@@ -5,12 +5,18 @@ import type { ScannerUiLabel } from '../../lib/scannerStatus.ts'
 import type { CameraErrorInfo, CameraStatus, FacingMode } from '../../services/cameraService.ts'
 import type { DetectionErrorInfo, ModelLoadPhase } from '../../services/detectionService.ts'
 import type { Detection, ModelStatus } from '../../types/detection.ts'
+import type { Lang } from '../../types/object.ts'
+import {
+  DetectionOverlay,
+  type DetectionSelection,
+} from '../DetectionOverlay/DetectionOverlay.tsx'
 import { CameraControls } from './CameraControls.tsx'
 import { ConfidenceSlider } from './ConfidenceSlider.tsx'
 import { DetectionList } from './DetectionList.tsx'
 
 type CameraScannerProps = {
   videoRef: RefObject<HTMLVideoElement | null>
+  detectionsRef: RefObject<readonly Detection[]>
   status: CameraStatus
   modelStatus: ModelStatus
   loadPhase: ModelLoadPhase
@@ -25,18 +31,24 @@ type CameraScannerProps = {
   slowBackend: boolean
   confidence: number
   detections: readonly Detection[]
+  lang: Lang
+  selected: DetectionSelection | null
+  capturing: boolean
+  onSelect: (selection: DetectionSelection | null) => void
   onConfidenceChange: (value: number) => void
   onStart: () => void
   onPause: () => void
   onResume: () => void
   onStop: () => void
   onSwitch: () => void
+  onCapture: () => void
   onRetryCamera: () => void
   onRetryModel: () => void
 }
 
 export function CameraScanner({
   videoRef,
+  detectionsRef,
   status,
   modelStatus,
   loadPhase,
@@ -51,12 +63,17 @@ export function CameraScanner({
   slowBackend,
   confidence,
   detections,
+  lang,
+  selected,
+  capturing,
+  onSelect,
   onConfidenceChange,
   onStart,
   onPause,
   onResume,
   onStop,
   onSwitch,
+  onCapture,
   onRetryCamera,
   onRetryModel,
 }: CameraScannerProps) {
@@ -64,6 +81,7 @@ export function CameraScanner({
   const facingLabel = facingMode === 'user' ? 'Front camera' : facingMode === 'environment' ? 'Back camera' : null
   const phaseLabel = modelLoadPhaseLabel(loadPhase)
   const showDetectionPanel = modelStatus === 'ready' && (status === 'live' || status === 'paused')
+  const overlayActive = showDetectionPanel
 
   return (
     <section className="flex w-full flex-col gap-4">
@@ -76,6 +94,16 @@ export function CameraScanner({
             muted
             autoPlay
             aria-label="Camera preview"
+          />
+
+          <DetectionOverlay
+            videoRef={videoRef}
+            detectionsRef={detectionsRef}
+            mirrored={mirrored}
+            lang={lang}
+            active={overlayActive}
+            selected={selected}
+            onSelect={onSelect}
           />
 
           {!showVideo ? (
@@ -147,16 +175,25 @@ export function CameraScanner({
           isBusy={isBusy}
           canRetryCamera={error?.canRetry ?? false}
           canRetryModel={modelError?.canRetry ?? false}
+          canCapture={showDetectionPanel}
+          capturing={capturing}
           onStart={onStart}
           onPause={onPause}
           onResume={onResume}
           onStop={onStop}
           onSwitch={onSwitch}
+          onCapture={onCapture}
           onRetryCamera={onRetryCamera}
           onRetryModel={onRetryModel}
         />
 
-        <DetectionList detections={detections} active={showDetectionPanel} />
+        <DetectionList
+          detections={detections}
+          active={showDetectionPanel}
+          lang={lang}
+          selected={selected}
+          onSelect={onSelect}
+        />
       </div>
     </section>
   )

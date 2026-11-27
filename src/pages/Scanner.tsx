@@ -1,21 +1,29 @@
 import { useCallback, useEffect, useState } from 'react'
 import { CameraScanner } from '../components/CameraScanner/CameraScanner.tsx'
+import { SnapshotPreview } from '../components/CameraScanner/SnapshotPreview.tsx'
+import type { DetectionSelection } from '../components/DetectionOverlay/DetectionOverlay.tsx'
 import { useCamera } from '../hooks/useCamera.ts'
 import { useLocalStorage } from '../hooks/useLocalStorage.ts'
 import { useObjectDetection } from '../hooks/useObjectDetection.ts'
 import { deriveScannerLabel } from '../lib/scannerStatus.ts'
 import { checkCameraSupport } from '../services/cameraService.ts'
+import { captureSnapshot, type SnapshotResult } from '../services/snapshotService.ts'
 
 export function ScannerPage() {
   const { settings, setConfidence } = useLocalStorage()
   const camera = useCamera()
   const [sessionActive, setSessionActive] = useState(false)
+  const [selected, setSelected] = useState<DetectionSelection | null>(null)
+  const [snapshot, setSnapshot] = useState<SnapshotResult | null>(null)
+  const [capturing, setCapturing] = useState(false)
+  const [captureError, setCaptureError] = useState<string | null>(null)
 
   const {
     modelStatus,
     loadPhase,
     slowBackend,
     detections,
+    detectionsRef,
     error: modelError,
     retry: retryModel,
     clearDetections,
@@ -49,12 +57,16 @@ export function ScannerPage() {
 
   const handleStart = useCallback(() => {
     setSessionActive(true)
+    setSelected(null)
+    setCaptureError(null)
     clearDetections()
     startCamera()
   }, [clearDetections, startCamera])
 
   const handleStop = useCallback(() => {
     setSessionActive(false)
+    setSelected(null)
+    setCaptureError(null)
     bumpGeneration()
     clearDetections()
     stopCamera()
@@ -71,12 +83,14 @@ export function ScannerPage() {
 
   const handleSwitch = useCallback(() => {
     bumpGeneration()
+    setSelected(null)
     clearDetections()
     switchCamera()
   }, [bumpGeneration, clearDetections, switchCamera])
 
   const handleRetryCamera = useCallback(() => {
     setSessionActive(true)
+    setSelected(null)
     clearDetections()
     retryCamera()
   }, [clearDetections, retryCamera])
@@ -89,12 +103,52 @@ export function ScannerPage() {
     }
   }, [cameraStatus, retryModel, startCamera])
 
+  const handleCapture = useCallback(() => {
+    const video = camera.videoRef.current
+    if (!video || capturing) return
+    if (cameraStatus !== 'live' && cameraStatus !== 'paused') return
+    if (modelStatus !== 'ready') return
+
+    setCapturing(true)
+    setCaptureError(null)
+
+    void captureSnapshot({
+      video,
+      minScore: settings.confidence,
+      mirrored: camera.mirrored,
+      lang: settings.lang,
+    })
+      .then((result) => {
+        setSnapshot(result)
+      })
+      .catch((err: unknown) => {
+        const message = err instanceof Error && err.message ? err.message : 'Could not capture a snapshot.'
+        setCaptureError(message)
+      })
+      .finally(() => {
+        setCapturing(false)
+      })
+  }, [
+    camera.mirrored,
+    camera.videoRef,
+    cameraStatus,
+    capturing,
+    modelStatus,
+    settings.confidence,
+    settings.lang,
+  ])
+
+  const handleCloseSnapshot = useCallback(() => {
+    setSnapshot(null)
+  }, [])
+
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-4 md:py-6">
       <header className="flex flex-col gap-1">
         <h1 className="text-2xl font-medium tracking-tight">AI Live Scanner</h1>
         <p className="text-sm text-muted">
-          Start Scanning loads the camera and COCO-SSD model together. Detection runs on-device after both are ready.
+          Bounding boxes stay aligned with the camera preview. Capture freezes a frame, runs one inference, then lets
+          you download or share a PNG — nothing is uploaded.
         </p>
       </header>
 
@@ -104,8 +158,15 @@ export function ScannerPage() {
         </p>
       ) : null}
 
+      {captureError ? (
+        <p className="rounded-2xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger" role="alert">
+          {captureError}
+        </p>
+      ) : null}
+
       <CameraScanner
         videoRef={camera.videoRef}
+        detectionsRef={detectionsRef}
         status={camera.status}
         modelStatus={modelStatus}
         loadPhase={loadPhase}
@@ -116,19 +177,26 @@ export function ScannerPage() {
         mirrored={camera.mirrored}
         facingMode={camera.facingMode}
         canSwitch={camera.canSwitch}
-        isBusy={camera.isBusy || modelStatus === 'loading'}
+        isBusy={camera.isBusy || modelStatus === 'loading' || capturing}
         slowBackend={slowBackend}
         confidence={settings.confidence}
         detections={detections}
+        lang={settings.lang}
+        selected={selected}
+        capturing={capturing}
+        onSelect={setSelected}
         onConfidenceChange={setConfidence}
         onStart={handleStart}
         onPause={handlePause}
         onResume={handleResume}
         onStop={handleStop}
         onSwitch={handleSwitch}
+        onCapture={handleCapture}
         onRetryCamera={handleRetryCamera}
         onRetryModel={handleRetryModel}
       />
+
+      {snapshot ? <SnapshotPreview snapshot={snapshot} onClose={handleCloseSnapshot} /> : null}
     </main>
   )
 }
