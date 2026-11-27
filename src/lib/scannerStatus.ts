@@ -1,7 +1,7 @@
 import type { CameraStatus } from '../services/cameraService.ts'
+import type { ModelStatus } from '../types/detection.ts'
 
-/** Model status is idle in Phase 2 (no AI yet). Kept for label composition. */
-export type ModelStatus = 'idle' | 'loading' | 'ready' | 'error'
+export type { ModelStatus }
 
 export type ScannerUiLabel =
   | 'Idle'

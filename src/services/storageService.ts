@@ -1,4 +1,5 @@
 import { isCocoClass } from '../data/categories.ts'
+import { CONFIDENCE_DEFAULT, isValidConfidence } from '../lib/confidence.ts'
 import type { ChallengeProgress } from '../types/challenge.ts'
 import type { HistoryEntry, HistorySighting, Stats } from '../types/history.ts'
 import type { Settings } from '../types/object.ts'
@@ -34,7 +35,7 @@ export function emptyState(issue: StorageIssue | null = null): StoredState {
     history: [],
     stats: { sessions: 0, totalDetections: 0 },
     challenge: { score: 0, completed: {}, unlockedLevel: 1 },
-    settings: { lang: 'en' },
+    settings: { lang: 'en', confidence: CONFIDENCE_DEFAULT },
     issue,
   }
 }
@@ -53,7 +54,10 @@ export function readState(storage: Storage): StoredState {
     completed: {},
     unlockedLevel: 1 as const,
   }))
-  const settings = readJson(storage, STORAGE_KEYS.settings, parseSettings, () => ({ lang: 'en' as const }))
+  const settings = readJson(storage, STORAGE_KEYS.settings, parseSettings, () => ({
+    lang: 'en' as const,
+    confidence: CONFIDENCE_DEFAULT,
+  }))
   return {
     history: history.data,
     stats: stats.data,
@@ -184,7 +188,11 @@ function parseChallenge(value: unknown): { data: ChallengeProgress; corrupt: boo
 function parseSettings(value: unknown): { data: Settings; corrupt: boolean } | null {
   if (!isRecord(value)) return null
   if (value.lang !== 'en' && value.lang !== 'id') return null
-  return { data: { lang: value.lang }, corrupt: false }
+  if (!('confidence' in value)) {
+    return { data: { lang: value.lang, confidence: CONFIDENCE_DEFAULT }, corrupt: false }
+  }
+  if (!isValidConfidence(value.confidence)) return null
+  return { data: { lang: value.lang, confidence: value.confidence }, corrupt: false }
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

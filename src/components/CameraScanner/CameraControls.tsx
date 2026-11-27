@@ -1,38 +1,51 @@
 import { Camera, CameraOff, Pause, Play, RefreshCcw, Square } from 'lucide-react'
 import type { CameraStatus } from '../../services/cameraService.ts'
+import type { ModelStatus } from '../../types/detection.ts'
 import { Button } from '../ui/Button.tsx'
 
 type CameraControlsProps = {
   status: CameraStatus
+  modelStatus: ModelStatus
   canSwitch: boolean
   isBusy: boolean
-  canRetry: boolean
+  canRetryCamera: boolean
+  canRetryModel: boolean
   onStart: () => void
   onPause: () => void
   onResume: () => void
   onStop: () => void
   onSwitch: () => void
-  onRetry: () => void
+  onRetryCamera: () => void
+  onRetryModel: () => void
 }
 
 export function CameraControls({
   status,
+  modelStatus,
   canSwitch,
   isBusy,
-  canRetry,
+  canRetryCamera,
+  canRetryModel,
   onStart,
   onPause,
   onResume,
   onStop,
   onSwitch,
-  onRetry,
+  onRetryCamera,
+  onRetryModel,
 }: CameraControlsProps) {
-  const showStart = status === 'idle'
+  const showStart = status === 'idle' && modelStatus !== 'error'
   const showPause = status === 'live'
   const showResume = status === 'paused'
-  const showStop = status === 'live' || status === 'paused' || status === 'requesting' || status === 'initializing'
+  const showStop =
+    status === 'live' ||
+    status === 'paused' ||
+    status === 'requesting' ||
+    status === 'initializing' ||
+    (modelStatus === 'loading' && status !== 'error')
   const showSwitch = status === 'live' || status === 'paused'
-  const showRetry = status === 'error' && canRetry
+  const showRetryCamera = status === 'error' && canRetryCamera
+  const showRetryModel = modelStatus === 'error' && canRetryModel
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
@@ -77,10 +90,17 @@ export function CameraControls({
         </Button>
       ) : null}
 
-      {showRetry ? (
-        <Button variant="primary" onClick={onRetry} aria-label="Retry camera">
+      {showRetryCamera ? (
+        <Button variant="primary" onClick={onRetryCamera} aria-label="Retry camera">
           <CameraOff aria-hidden="true" size={18} />
-          Retry
+          Retry Camera
+        </Button>
+      ) : null}
+
+      {showRetryModel ? (
+        <Button variant="primary" onClick={onRetryModel} aria-label="Retry AI model">
+          <RefreshCcw aria-hidden="true" size={18} />
+          Retry Model
         </Button>
       ) : null}
     </div>

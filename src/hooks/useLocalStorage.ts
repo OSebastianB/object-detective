@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
+import { clampConfidence } from '../lib/confidence.ts'
 import { emptyState, readState, strongerIssue, writeSettings } from '../services/storageService.ts'
 import type { StoredState } from '../services/storageService.ts'
-import type { Lang } from '../types/object.ts'
+import type { Lang, Settings } from '../types/object.ts'
 
 const STORAGE_SYNC_EVENT = 'od-storage-sync'
 
@@ -22,6 +23,17 @@ function loadState(): StoredState {
   return { ...state, issue: strongerIssue(state.issue, writeIssue) }
 }
 
+function currentSettings(): Settings {
+  return loadState().settings
+}
+
+function persistSettings(settings: Settings): void {
+  const storage = browserStorage()
+  const result = storage ? writeSettings(storage, settings) : { ok: false as const, issue: 'not-saved' as const }
+  writeIssue = result.ok ? null : 'not-saved'
+  window.dispatchEvent(new Event(STORAGE_SYNC_EVENT))
+}
+
 export function useLocalStorage() {
   const [state, setState] = useState(loadState)
 
@@ -36,11 +48,12 @@ export function useLocalStorage() {
   }, [])
 
   const setLang = (lang: Lang) => {
-    const storage = browserStorage()
-    const result = storage ? writeSettings(storage, { lang }) : { ok: false as const, issue: 'not-saved' as const }
-    writeIssue = result.ok ? null : 'not-saved'
-    window.dispatchEvent(new Event(STORAGE_SYNC_EVENT))
+    persistSettings({ ...currentSettings(), lang })
   }
 
-  return { ...state, setLang }
+  const setConfidence = (confidence: number) => {
+    persistSettings({ ...currentSettings(), confidence: clampConfidence(confidence) })
+  }
+
+  return { ...state, setLang, setConfidence }
 }

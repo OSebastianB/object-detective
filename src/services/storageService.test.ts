@@ -84,7 +84,7 @@ describe('storageService', () => {
       history: [],
       stats: { sessions: 0, totalDetections: 0 },
       challenge: { score: 0, completed: {}, unlockedLevel: 1 },
-      settings: { lang: 'en' },
+      settings: { lang: 'en', confidence: 0.55 },
       issue: null,
     })
   })
@@ -94,7 +94,7 @@ describe('storageService', () => {
     const history = [entry(), entry({ className: 'cup', count: 1 })]
     const stats = { sessions: 3, totalDetections: 4 }
     const challenge = { score: 120, completed: { bottle: 1 }, unlockedLevel: 2 as const }
-    const settings = { lang: 'id' as const }
+    const settings = { lang: 'id' as const, confidence: 0.6 }
     expect(writeHistory(storage, history).ok).toBe(true)
     expect(writeStats(storage, stats).ok).toBe(true)
     expect(writeChallenge(storage, challenge).ok).toBe(true)
@@ -124,21 +124,37 @@ describe('storageService', () => {
     expect(state.history).toEqual([])
     expect(state.stats).toEqual({ sessions: 0, totalDetections: 0 })
     expect(state.challenge.unlockedLevel).toBe(1)
-    expect(state.settings).toEqual({ lang: 'en' })
+    expect(state.settings).toEqual({ lang: 'en', confidence: 0.55 })
     expect(state.issue).toBe('corrupt')
   })
 
   it('accepts a valid settings object and ignores unknown fields', () => {
     const storage = new MemoryStorage()
-    storage.setItem(STORAGE_KEYS.settings, JSON.stringify({ lang: 'id', confidence: 0.9 }))
-    expect(readState(storage).settings).toEqual({ lang: 'id' })
+    storage.setItem(STORAGE_KEYS.settings, JSON.stringify({ lang: 'id', confidence: 0.9, extra: true }))
+    expect(readState(storage).settings).toEqual({ lang: 'id', confidence: 0.9 })
     expect(readState(storage).issue).toBeNull()
+  })
+
+  it('defaults missing confidence while keeping a valid language', () => {
+    const storage = new MemoryStorage()
+    storage.setItem(STORAGE_KEYS.settings, JSON.stringify({ lang: 'en' }))
+    expect(readState(storage).settings).toEqual({ lang: 'en', confidence: 0.55 })
+  })
+
+  it('rejects settings when confidence is out of range', () => {
+    const storage = new MemoryStorage()
+    storage.setItem(STORAGE_KEYS.settings, JSON.stringify({ lang: 'en', confidence: 0.2 }))
+    expect(readState(storage).settings).toEqual({ lang: 'en', confidence: 0.55 })
+    expect(readState(storage).issue).toBe('corrupt')
   })
 
   it('reports that data is not saved when storage throws, including quota errors', () => {
     expect(readState(new BlockedStorage()).issue).toBe('not-saved')
     expect(readState(new BlockedStorage()).stats).toEqual({ sessions: 0, totalDetections: 0 })
-    expect(writeSettings(new QuotaStorage(), { lang: 'en' })).toEqual({ ok: false, issue: 'not-saved' })
+    expect(writeSettings(new QuotaStorage(), { lang: 'en', confidence: 0.55 })).toEqual({
+      ok: false,
+      issue: 'not-saved',
+    })
     expect(writeHistory(new BlockedStorage(), [])).toEqual({ ok: false, issue: 'not-saved' })
   })
 })

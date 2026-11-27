@@ -1,6 +1,6 @@
 # Object Detective
 
-Aplikasi web untuk pengenalan objek. Fase ini berisi kerangka aplikasi, navigasi, penyimpanan lokal, Dashboard, dan kontrol kamera pada Scanner (belum ada deteksi AI).
+Aplikasi web untuk pengenalan objek real-time. Fase 3 menambah engine deteksi COCO-SSD pada Scanner (hasil sementara masih daftar teks; overlay bounding box menyusul).
 
 ## Menjalankan
 
@@ -30,8 +30,12 @@ Buka `http://localhost:5173`.
 4. Terima peringatan sertifikat self-signed.
 5. `http://<IP>` tidak bisa mengakses kamera — harus HTTPS.
 
-## Scanner (Fase 2)
+## Scanner (Fase 3)
 
-Kontrol: Start Scanning, Pause, Resume, Stop Camera, Switch Camera. Kamera tidak aktif sebelum Start. Saat tab disembunyikan / layar dikunci / pindah halaman, semua track dihentikan.
+Kontrol: Start Scanning, Pause, Resume, Stop Camera, Switch Camera, confidence slider (0.30–0.90, default 0.55, tersimpan).
 
-Belum ada model AI pada fase ini. Frame tidak dikirim ke jaringan.
+Alur Start: kamera dan model dimuat paralel. Deteksi mulai setelah keduanya siap. Inference memakai `detect(video, 10, threshold)`, single-flight, throttle ±10 FPS, daftar UI ±4 Hz.
+
+Bobot model diunduh sekali dari `storage.googleapis.com` (butuh internet). Opsional: set `VITE_MODEL_URL` ke `model.json` self-host beserta shard-nya.
+
+Frame kamera tidak dikirim ke jaringan. Belum ada bounding box overlay pada fase ini.
