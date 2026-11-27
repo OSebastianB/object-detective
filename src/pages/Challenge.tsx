@@ -32,7 +32,6 @@ type RoundPhase = 'lobby' | 'ready' | 'running' | 'held' | 'success' | 'timeout'
 
 export function ChallengePage() {
   const { settings, challenge, setChallenge } = useLocalStorage()
-  const camera = useCamera()
 
   const [phase, setPhase] = useState<RoundPhase>('lobby')
   const [levelId, setLevelId] = useState<ChallengeLevelId | null>(null)
@@ -50,6 +49,20 @@ export function ChallengePage() {
   const phaseRef = useRef<RoundPhase>(phase)
   const challengeRef = useRef<ChallengeProgress>(challenge)
   const getRemainingMsRef = useRef<() => number>(() => 0)
+  const bumpGenerationRef = useRef<() => void>(() => {})
+  const clearDetectionsRef = useRef<() => void>(() => {})
+
+  // Decision 1A: hold remaining time when tab/screen backgrounds; resume via Continue.
+  const handleBackgroundRelease = useCallback(() => {
+    if (phaseRef.current !== 'running') return
+    setSessionActive(false)
+    bumpGenerationRef.current()
+    clearDetectionsRef.current()
+    trackerRef.current = createTargetTracker()
+    setPhase('held')
+  }, [])
+
+  const camera = useCamera({ onBackgroundRelease: handleBackgroundRelease })
   const stopCameraRef = useRef(camera.stop)
   const setChallengeRef = useRef(setChallenge)
 
@@ -137,6 +150,14 @@ export function ChallengePage() {
     onInference,
   })
 
+  useEffect(() => {
+    bumpGenerationRef.current = bumpGeneration
+  }, [bumpGeneration])
+
+  useEffect(() => {
+    clearDetectionsRef.current = clearDetections
+  }, [clearDetections])
+
   // Countdown runs only while the round is live and both camera + model are ready.
   const timerRunning =
     phase === 'running' && sessionActive && camera.status === 'live' && modelStatus === 'ready'
@@ -149,19 +170,6 @@ export function ChallengePage() {
   useEffect(() => {
     getRemainingMsRef.current = getRemainingMs
   }, [getRemainingMs])
-
-  // Decision 1A: hold remaining time, release camera, resume with Continue.
-  useEffect(() => {
-    if (phase !== 'running') return
-    if (camera.releaseReason !== 'hidden') return
-    if (camera.status !== 'idle') return
-
-    setSessionActive(false)
-    bumpGeneration()
-    clearDetections()
-    trackerRef.current = createTargetTracker()
-    setPhase('held')
-  }, [phase, camera.releaseReason, camera.status, bumpGeneration, clearDetections])
 
   useEffect(() => {
     if (modelStatus !== 'error' || !sessionActive) return

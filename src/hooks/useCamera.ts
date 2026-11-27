@@ -20,6 +20,11 @@ import {
 
 export type CameraReleaseReason = 'hidden' | null
 
+export type UseCameraOptions = {
+  /** Called after the camera is released because the tab/screen went to background. */
+  onBackgroundRelease?: () => void
+}
+
 export interface UseCameraResult {
   status: CameraStatus
   error: CameraErrorInfo | null
@@ -38,7 +43,7 @@ export interface UseCameraResult {
   retry: () => void
 }
 
-export function useCamera(): UseCameraResult {
+export function useCamera(options: UseCameraOptions = {}): UseCameraResult {
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const generationRef = useRef(0)
@@ -48,6 +53,11 @@ export function useCamera(): UseCameraResult {
   const deviceIdRef = useRef<string | null>(null)
   const trackCleanupsRef = useRef<Array<() => void>>([])
   const statusRef = useRef<CameraStatus>('idle')
+  const onBackgroundReleaseRef = useRef(options.onBackgroundRelease)
+
+  useEffect(() => {
+    onBackgroundReleaseRef.current = options.onBackgroundRelease
+  }, [options.onBackgroundRelease])
 
   const [status, setStatus] = useState<CameraStatus>('idle')
   const [error, setError] = useState<CameraErrorInfo | null>(null)
@@ -357,6 +367,7 @@ export function useCamera(): UseCameraResult {
     setError(null)
     setReleaseReason('hidden')
     updateStatus('idle')
+    onBackgroundReleaseRef.current?.()
   }, [bumpGeneration, detachStream, updateStatus])
 
   useEffect(() => {

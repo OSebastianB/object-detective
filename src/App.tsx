@@ -11,7 +11,7 @@ import { ScannerPage } from './pages/Scanner.tsx'
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-dvh pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pt-16 md:pb-8">
+      <div className="min-h-dvh overflow-x-clip pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pt-16 md:pb-8">
         <Navbar />
         <StorageNotice />
         <Routes>

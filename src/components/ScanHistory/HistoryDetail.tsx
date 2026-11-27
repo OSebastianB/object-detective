@@ -5,6 +5,7 @@ import type { HistoryEntry } from '../../types/history.ts'
 import type { Lang } from '../../types/object.ts'
 import { Button } from '../ui/Button.tsx'
 import { Card } from '../ui/Card.tsx'
+import { CategoryIcon } from '../ui/CategoryIcon.tsx'
 
 type HistoryDetailProps = {
   entry: HistoryEntry
@@ -13,13 +14,20 @@ type HistoryDetailProps = {
 }
 
 export function HistoryDetail({ entry, lang, onClose }: HistoryDetailProps) {
+  const category = categoryOf(entry.className)
+
   return (
     <Card>
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-sm text-muted">Detail</p>
-          <h2 className="mt-1 text-xl font-medium">{classDisplayName(entry.className, lang)}</h2>
-          <p className="text-sm text-muted">{categoryOf(entry.className)}</p>
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-accent/25 bg-accent/10 text-accent">
+            <CategoryIcon category={category} size={20} />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm text-muted">Detail</p>
+            <h2 className="mt-1 truncate text-xl font-medium">{classDisplayName(entry.className, lang)}</h2>
+            <p className="text-sm text-muted">{category}</p>
+          </div>
         </div>
         <Button variant="ghost" onClick={onClose} aria-label="Close history detail">
           Close

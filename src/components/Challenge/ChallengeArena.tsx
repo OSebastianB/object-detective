@@ -95,13 +95,14 @@ export function ChallengeArena({
 
           <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
             <span
-              className="rounded-xl border border-accent/30 bg-background/80 px-3 py-1.5 text-sm font-medium text-accent backdrop-blur-sm"
+              className="min-w-0 max-w-[70%] truncate rounded-xl border border-accent/30 bg-background/80 px-3 py-1.5 text-sm font-medium text-accent backdrop-blur-sm"
               aria-live="polite"
+              title={prompt}
             >
               {prompt}
             </span>
             <span
-              className="rounded-xl border border-foreground/10 bg-background/80 px-3 py-1.5 font-mono text-sm font-medium text-foreground backdrop-blur-sm"
+              className="shrink-0 rounded-xl border border-foreground/10 bg-background/80 px-3 py-1.5 font-mono text-sm font-medium text-foreground backdrop-blur-sm"
               aria-live="polite"
             >
               {clock}

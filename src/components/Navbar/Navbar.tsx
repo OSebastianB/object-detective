@@ -27,8 +27,8 @@ function NavLinks({ layout }: { layout: NavLayout }) {
     <div className={layout === 'bar' ? 'mx-auto flex max-w-5xl items-stretch px-1' : 'flex min-w-0 flex-1 items-center gap-1'}>
       {NAV_ITEMS.map((item) => (
         <NavLink key={item.to} to={item.to} end={item.end} className={({ isActive }) => linkClass(layout, isActive)}>
-          <item.icon aria-hidden="true" size={18} />
-          <span>{item.label}</span>
+          <item.icon aria-hidden="true" size={18} className="shrink-0" />
+          <span className="max-w-full truncate">{item.label}</span>
         </NavLink>
       ))}
     </div>

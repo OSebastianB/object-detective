@@ -163,10 +163,10 @@ export function ScannerPage() {
   }, [])
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-4 md:py-6">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-medium tracking-tight">AI Live Scanner</h1>
-        <p className="text-sm text-muted">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-3 py-2 md:gap-4 md:px-4 md:py-6">
+      <header className="flex flex-col gap-1 md:gap-1">
+        <h1 className="text-xl font-medium tracking-tight md:text-2xl">AI Live Scanner</h1>
+        <p className="hidden text-sm text-muted md:block">
           Bounding boxes stay aligned with the camera preview. Capture freezes a frame, runs one inference, then lets
           you download or share a PNG — nothing is uploaded. Confirmed detections are saved locally after three frames.
         </p>

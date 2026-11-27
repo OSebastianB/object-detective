@@ -7,6 +7,7 @@ import { formatScore } from '../../lib/format.ts'
 import type { Lang } from '../../types/object.ts'
 import { AudioPlayer } from '../AudioPlayer/AudioPlayer.tsx'
 import { Button } from '../ui/Button.tsx'
+import { CategoryIcon } from '../ui/CategoryIcon.tsx'
 
 export type ObjectInfoSelection = {
   className: CocoClass
@@ -56,11 +57,16 @@ export function ObjectInfoCard({ selection, lang, onClose }: ObjectInfoCardProps
       aria-label="Object information"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h2 className="text-lg font-medium tracking-tight text-foreground">{name}</h2>
-          <p className="mt-1 text-sm text-muted">
-            {info.category} · {formatScore(selection.score)}
-          </p>
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-accent/25 bg-accent/10 text-accent">
+            <CategoryIcon category={info.category} size={20} />
+          </span>
+          <div className="min-w-0">
+            <h2 className="truncate text-lg font-medium tracking-tight text-foreground">{name}</h2>
+            <p className="mt-1 text-sm text-muted">
+              {info.category} · {formatScore(selection.score)}
+            </p>
+          </div>
         </div>
         <Button
           type="button"

@@ -1,6 +1,7 @@
 import { CATEGORIES, type Category } from '../../data/categories.ts'
 import { classDisplayName } from '../../data/classNames.ts'
 import type { Lang } from '../../types/object.ts'
+import { CategoryIcon } from '../ui/CategoryIcon.tsx'
 
 const CATEGORY_ORDER = Object.keys(CATEGORIES) as Category[]
 
@@ -22,9 +23,17 @@ export function ClassCatalog({ lang }: ClassCatalogProps) {
             className="rounded-2xl border border-foreground/10 bg-surface p-4"
             aria-labelledby={`about-cat-${category}`}
           >
-            <h3 id={`about-cat-${category}`} className="text-sm font-medium tracking-wide">
-              {category}
-              <span className="ml-2 text-muted">({CATEGORIES[category].length})</span>
+            <h3
+              id={`about-cat-${category}`}
+              className="flex min-w-0 items-center gap-2 text-sm font-medium tracking-wide"
+            >
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
+                <CategoryIcon category={category} size={18} />
+              </span>
+              <span className="min-w-0 truncate">
+                {category}
+                <span className="ml-2 text-muted">({CATEGORIES[category].length})</span>
+              </span>
             </h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {CATEGORIES[category].map((className) => (
