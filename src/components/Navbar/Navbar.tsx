@@ -1,4 +1,4 @@
-import { History, Info, LayoutDashboard, ScanLine, Target } from 'lucide-react'
+import { History, Info, LayoutDashboard, ScanLine } from 'lucide-react'
 import { NavLink } from 'react-router'
 import { BrandMark } from '../BrandMark/BrandMark.tsx'
 import { LanguageSwitch } from './LanguageSwitch.tsx'
@@ -6,7 +6,6 @@ import { LanguageSwitch } from './LanguageSwitch.tsx'
 const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/scanner', label: 'Scanner', icon: ScanLine, end: false },
-  { to: '/challenge', label: 'Find It!', icon: Target, end: false },
   { to: '/history', label: 'History', icon: History, end: false },
   { to: '/about', label: 'About', icon: Info, end: false },
 ]

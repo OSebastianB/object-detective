@@ -3,7 +3,9 @@
 > Real-Time AI Object Recognition Web Application. Proyek mata kuliah Multimedia.
 
 ## 1. Tujuan
-Pengguna mengarahkan kamera smartphone ke benda di sekitar, lalu aplikasi mendeteksinya secara real-time, menampilkan bounding box dan informasi, membacakan narasi, menyimpan riwayat, dan menyediakan tantangan "Find It!". Semua fitur harus benar-benar berfungsi.
+Pengguna mengarahkan kamera smartphone ke benda di sekitar, lalu aplikasi mendeteksinya secara real-time, menampilkan bounding box dan informasi, membacakan narasi, dan menyimpan riwayat. Semua fitur harus benar-benar berfungsi.
+
+> **Dihapus:** fitur Discovery Challenge "Find It!" (`/challenge`) beserta route, UI, skor, timer, dan storage key `od:v1:challenge`.
 
 **Di luar cakupan:** backend, login, database server, training model, face recognition, perekaman video, PWA/offline.
 
@@ -30,16 +32,18 @@ Scripts yang wajib ada: `dev`, `dev:phone` (HTTPS + `--host`), `build`, `preview
 ```
 src/
   components/   CameraScanner/ DetectionOverlay/ ObjectInfoCard/ AudioPlayer/
-                Navbar/ Dashboard/ ScanHistory/ Challenge/ ui/
+                Navbar/ Dashboard/ ScanHistory/ ui/
   hooks/        useCamera.ts useObjectDetection.ts useSpeech.ts useLocalStorage.ts
   services/     detectionService.ts cameraService.ts audioService.ts
-                historyService.ts challengeService.ts snapshotService.ts storageService.ts
+                historyService.ts snapshotService.ts storageService.ts
   lib/          geometry.ts drawDetections.ts
-  data/         objects.json objectDatabase.ts categories.ts challengeData.ts
-  pages/        Dashboard.tsx Scanner.tsx History.tsx Challenge.tsx About.tsx NotFound.tsx
-  types/        detection.ts object.ts history.ts challenge.ts
+  data/         objects.json objectDatabase.ts categories.ts
+  pages/        Dashboard.tsx Scanner.tsx History.tsx About.tsx NotFound.tsx
+  types/        detection.ts object.ts history.ts
   App.tsx  main.tsx  index.css
 ```
+
+> **Dihapus dari struktur:** `components/Challenge/`, `pages/Challenge.tsx`, `hooks/useChallengeTimer.ts`, `services/challengeService.ts`, `data/challengeData.ts`, `types/challenge.ts`.
 
 ## 4. Tipe data inti
 ```ts
@@ -65,8 +69,9 @@ interface HistoryEntry {
   recent: { at: string; score: number }[]; // maksimal 20
 }
 interface Stats { sessions: number; totalDetections: number }
-interface ChallengeProgress { score: number; completed: Record<string, number>; unlockedLevel: 1 | 2 | 3 }
 ```
+
+> **Dihapus:** `ChallengeProgress` dan seluruh tipe challenge.
 
 ## 5. Desain
 Modern, minimalis, premium, futuristik: gaya Apple-like dan AI tool.
@@ -84,7 +89,7 @@ Modern, minimalis, premium, futuristik: gaya Apple-like dan AI tool.
 - Micro-interaction dan transisi 150–300ms. Hormati `prefers-reduced-motion`.
 - Mobile-first, mulai lebar 360px tanpa horizontal overflow. Gunakan `100dvh`, `viewport-fit=cover`, dan safe-area inset.
 - Target sentuh minimal 44px. Fokus keyboard terlihat, tombol ikon punya `aria-label`, status penting memakai `aria-live`.
-- Navigasi: bottom bar di mobile, top bar di desktop. Menu: Dashboard, Scanner, Find It!, History, About.
+- Navigasi: bottom bar di mobile, top bar di desktop. Menu: Dashboard, Scanner, History, About. (item Find It! **dihapus**)
 - Bahasa UI: Inggris. Pilihan ID/EN (tersimpan di LocalStorage) mengatur informasi objek dan narasi.
 
 ## 6. Halaman dan fitur
@@ -131,24 +136,13 @@ Modern, minimalis, premium, futuristik: gaya Apple-like dan AI tool.
 
 ### 6.5 Scan History (`/history`)
 - **Aturan pencatatan:** satu kemunculan dihitung jika suatu kelas terdeteksi pada 3 inference berturut-turut. Kelas itu baru dapat dihitung lagi setelah hilang minimal 5 detik. Beberapa box dengan kelas sama dihitung satu. Jangan menulis ke LocalStorage tiap frame.
-- **Sesi:** bertambah satu ketika Start Scanning berhasil sampai deteksi berjalan. Pause, Resume, dan Switch Camera tidak menambah sesi. Sesi "Find It!" tidak menambah statistik maupun riwayat.
+- **Sesi:** bertambah satu ketika Start Scanning berhasil sampai deteksi berjalan. Pause, Resume, dan Switch Camera tidak menambah sesi.
 - Tampilan card/list: nama, waktu terakhir, confidence terakhir dan tertinggi, jumlah deteksi.
 - Search (nama ID/EN), filter kategori, urutan terbaru/terbanyak, detail (termasuk 20 kemunculan terakhir), empty state.
-- **Clear history** dengan dialog konfirmasi: menghapus riwayat dan statistik, tidak menghapus progress challenge.
+- **Clear history** dengan dialog konfirmasi: menghapus riwayat dan statistik.
 
-### 6.6 Discovery Challenge "Find It!" (`/challenge`)
-| Level | Target | Waktu | Confidence minimal | Poin dasar |
-|---|---|---|---|---|
-| 1 Easy | chair, bottle, cup | 60 dtk | 0.55 | 100 |
-| 2 Medium | laptop, keyboard, mouse, cell phone, book | 45 dtk | 0.60 | 200 |
-| 3 Hard | remote, backpack, potted plant, clock, spoon | 30 dtk | 0.65 | 300 |
-
-- Alur: pilih level → tampil target "Find a bottle" → ketuk Start → kamera aktif → berhasil jika target memenuhi ambang pada 3 inference berturut-turut → animasi success → skor → Next / Quit.
-- Skor = poin dasar + (sisa detik × 2). Satu ronde hanya memberi skor sekali.
-- Level berikutnya terbuka setelah 3 keberhasilan pada level sebelumnya.
-- Sediakan Skip (tanpa poin), Retry saat waktu habis, dan Reset progress dengan konfirmasi.
-- Target tidak langsung berulang. Timer baru berjalan setelah kamera dan model siap, berhenti saat tab tersembunyi.
-- Gunakan ulang hook kamera, hook deteksi, dan overlay dari Scanner. Jangan duplikasi.
+### 6.6 Discovery Challenge "Find It!" (`/challenge`) — **DIHAPUS**
+Fitur ini tidak lagi menjadi bagian dari aplikasi. Spesifikasi level, skor, timer, unlock, Skip/Retry/Reset, dan key storage challenge tidak berlaku.
 
 ### 6.7 Scan Snapshot
 - Saat ditekan: salin frame video ke offscreen canvas pada resolusi asli, jalankan satu inference pada frame beku itu (melalui antrean yang sama, tidak paralel), lalu gambar box, label, dan skor dengan `drawDetections` yang sama. Ini menjamin box selaras dengan gambar.
@@ -208,7 +202,7 @@ getUserMedia({ audio: false, video: {
 - Fungsi murni di `geometry.ts` untuk mapping video ↔ layar (cover, contain, mirror), dipakai juga untuk hit-testing ketukan, dan diuji unit.
 
 ## 10. Penyimpanan
-- Key berawalan `od:v1:` (history, stats, challenge, settings).
+- Key berawalan `od:v1:` (history, stats, settings). Key `od:v1:challenge` **dihapus** (tidak lagi dibaca/ditulis).
 - Satu `storageService` dengan validasi bentuk data, `try/catch`, fallback ke default jika data rusak, dan penanganan quota/private mode (aplikasi tetap jalan, beri tahu bahwa data tidak tersimpan).
 
 ## 11. Kategori (semua 80 kelas, gunakan nama persis ini)
@@ -233,14 +227,14 @@ getUserMedia({ audio: false, video: {
 | Video | Live camera feed |
 | Image | Snapshot PNG, ilustrasi, visual objek per kategori (ikon/SVG) |
 | Graphics | Bounding box dan overlay |
-| Animation | Scan line, transisi, success animation |
+| Animation | Scan line, transisi |
 | Audio | Narasi informasi objek |
-| Interactivity | Kontrol scanner, filter, challenge |
+| Interactivity | Kontrol scanner, filter history |
 | AI | Deteksi real-time dengan pretrained model |
 
 ## 13. Pengujian
 
-**Unit test:** mapping geometri (cover, contain, mirror, portrait/landscape), hit-testing, aturan pencatatan riwayat, skor dan unlock challenge, storage dengan data rusak, kelengkapan 80 kelas pada kategori dan nama.
+**Unit test:** mapping geometri (cover, contain, mirror, portrait/landscape), hit-testing, aturan pencatatan riwayat, storage dengan data rusak, kelengkapan 80 kelas pada kategori dan nama. (uji skor/unlock challenge **dihapus**)
 
 **Manual (Android Chrome dan iPhone Safari):**
 - [ ] Izin diterima dan ditolak menghasilkan UI yang benar
@@ -251,7 +245,7 @@ getUserMedia({ audio: false, video: {
 - [ ] Snapshot selaras dan dapat diunduh atau disimpan
 - [ ] Audio ID dan EN: play, pause, resume, stop
 - [ ] History tetap ada setelah refresh; search, filter, clear berfungsi
-- [ ] Challenge: sukses, timeout, skip, skor tersimpan
+- [ ] ~~Challenge: sukses, timeout, skip, skor tersimpan~~ **(dihapus)**
 - [ ] Scanning 5 menit tanpa crash atau memori terus naik
 - [ ] Tidak ada horizontal overflow pada lebar 360px
 

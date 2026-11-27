@@ -102,15 +102,14 @@ export function AboutPage() {
               <span className="font-medium text-foreground">Graphics</span> — bounding boxes & overlay
             </li>
             <li>
-              <span className="font-medium text-foreground">Animation</span> — scan line, transitions,
-              success
+              <span className="font-medium text-foreground">Animation</span> — scan line, transitions
             </li>
             <li>
               <span className="font-medium text-foreground">Audio</span> — object narration
             </li>
             <li>
-              <span className="font-medium text-foreground">Interactivity</span> — scanner, filters,
-              Find It!
+              <span className="font-medium text-foreground">Interactivity</span> — scanner controls,
+              history filters
             </li>
             <li>
               <span className="font-medium text-foreground">AI</span> — realtime pretrained detection

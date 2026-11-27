@@ -2,7 +2,6 @@ import { BrowserRouter, Route, Routes } from 'react-router'
 import { Navbar } from './components/Navbar/Navbar.tsx'
 import { StorageNotice } from './components/ui/StorageNotice.tsx'
 import { AboutPage } from './pages/About.tsx'
-import { ChallengePage } from './pages/Challenge.tsx'
 import { DashboardPage } from './pages/Dashboard.tsx'
 import { HistoryPage } from './pages/History.tsx'
 import { NotFoundPage } from './pages/NotFound.tsx'
@@ -18,7 +17,6 @@ export default function App() {
           <Route path="/" element={<DashboardPage />} />
           <Route path="/scanner" element={<ScannerPage />} />
           <Route path="/history" element={<HistoryPage />} />
-          <Route path="/challenge" element={<ChallengePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

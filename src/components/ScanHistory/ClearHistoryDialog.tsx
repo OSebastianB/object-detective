@@ -38,7 +38,7 @@ export function ClearHistoryDialog({ open, onConfirm, onCancel }: ClearHistoryDi
           Clear scan history?
         </h2>
         <p id="clear-history-desc" className="mt-2 text-sm text-muted">
-          This removes all saved detections and session statistics. Find It! progress is kept.
+          This removes all saved detections and session statistics.
         </p>
         <div className="mt-5 flex flex-wrap justify-end gap-2">
           <Button variant="secondary" onClick={onCancel}>

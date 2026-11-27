@@ -46,13 +46,13 @@ Buka `http://localhost:5173`.
 
 ```
 src/
-  components/   UI: kamera, overlay, history, challenge, About, navigasi
+  components/   UI: kamera, overlay, history, About, navigasi
   hooks/        useCamera, useObjectDetection, useSpeech, useLocalStorage, …
-  services/     deteksi, kamera, audio, riwayat, challenge, snapshot, storage
+  services/     deteksi, kamera, audio, riwayat, snapshot, storage
   lib/          geometri overlay, loop deteksi, drawing
-  data/         objects.json, kategori COCO, data challenge
-  pages/        Dashboard, Scanner, History, Challenge, About, NotFound
-  types/        tipe Detection, ObjectInfo, History, Challenge
+  data/         objects.json, kategori COCO
+  pages/        Dashboard, Scanner, History, About, NotFound
+  types/        tipe Detection, ObjectInfo, History
 docs/SPEC.md    spesifikasi produk & teknis
 public/         aset statis + SPA fallback Netlify (`_redirects`)
 vercel.json     SPA rewrite untuk Vercel
@@ -85,7 +85,6 @@ Diagram alur ada di halaman **About** (`/about`).
 - **AI Live Scanner** — deteksi live, confidence slider, switch camera, pause/resume/stop, ObjectInfoCard + Listen
 - **Scan Snapshot** — tangkap frame beku, unduh/share PNG (tidak diunggah otomatis)
 - **Scan History** — pencatatan setelah 3 inference berturut-turut + jeda 5 detik; search/filter/sort; data di LocalStorage
-- **Find It!** — tantangan berlevel; skor disimpan terpisah dari history. Jika tab disembunyikan/layar dikunci: sisa waktu ditahan, kamera dilepas, lanjut dengan Continue/Start
 - **About** — penjelasan teknologi, diagram pipeline SVG, daftar 80 kelas, privasi & keterbatasan
 
 ## Unsur multimedia
@@ -95,9 +94,9 @@ Diagram alur ada di halaman **About** (`/about`).
 | Video | Live camera feed |
 | Image | Snapshot PNG, ilustrasi, visual kategori |
 | Graphics | Bounding box dan overlay |
-| Animation | Scan line, transisi, animasi sukses Find It! |
+| Animation | Scan line, transisi |
 | Audio | Narasi informasi objek (SpeechSynthesis) |
-| Interactivity | Kontrol scanner, filter history, challenge |
+| Interactivity | Kontrol scanner, filter history |
 | AI | Deteksi real-time dengan model pretrained |
 
 ## Privasi
@@ -105,7 +104,7 @@ Diagram alur ada di halaman **About** (`/about`).
 - Frame / video kamera **tidak pernah** dikirim ke jaringan untuk deteksi.
 - Foto snapshot hanya dibuat atas aksi pengguna; tidak disimpan otomatis di server.
 - Tanpa login, analytics, atau pengumpulan data pribadi.
-- Riwayat, statistik, progress Find It!, dan pengaturan disimpan lokal (`od:v1:*` di LocalStorage).
+- Riwayat, statistik, dan pengaturan disimpan lokal (`od:v1:*` di LocalStorage).
 
 Bobot model COCO-SSD diunduh dari `storage.googleapis.com` saat pertama dimuat (butuh internet). Opsional: set `VITE_MODEL_URL` ke `model.json` yang di-host sendiri beserta shard-nya.
 

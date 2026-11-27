@@ -3,7 +3,6 @@ import type { HistoryEntry } from '../types/history.ts'
 import {
   STORAGE_KEYS,
   readState,
-  writeChallenge,
   writeHistory,
   writeSettings,
   writeStats,
@@ -74,7 +73,6 @@ describe('storageService', () => {
     expect(Object.values(STORAGE_KEYS)).toEqual([
       'od:v1:history',
       'od:v1:stats',
-      'od:v1:challenge',
       'od:v1:settings',
     ])
   })
@@ -83,23 +81,20 @@ describe('storageService', () => {
     expect(readState(new MemoryStorage())).toEqual({
       history: [],
       stats: { sessions: 0, totalDetections: 0 },
-      challenge: { score: 0, completed: {}, unlockedLevel: 1 },
       settings: { lang: 'en', confidence: 0.55 },
       issue: null,
     })
   })
 
-  it('round-trips valid history, stats, challenge progress, and settings', () => {
+  it('round-trips valid history, stats, and settings', () => {
     const storage = new MemoryStorage()
     const history = [entry(), entry({ className: 'cup', count: 1 })]
     const stats = { sessions: 3, totalDetections: 4 }
-    const challenge = { score: 120, completed: { bottle: 1 }, unlockedLevel: 2 as const }
     const settings = { lang: 'id' as const, confidence: 0.6 }
     expect(writeHistory(storage, history).ok).toBe(true)
     expect(writeStats(storage, stats).ok).toBe(true)
-    expect(writeChallenge(storage, challenge).ok).toBe(true)
     expect(writeSettings(storage, settings).ok).toBe(true)
-    expect(readState(storage)).toEqual({ history, stats, challenge, settings, issue: null })
+    expect(readState(storage)).toEqual({ history, stats, settings, issue: null })
   })
 
   it('keeps valid history entries and reports corrupt data when one entry is invalid', () => {
@@ -118,12 +113,10 @@ describe('storageService', () => {
     const storage = new MemoryStorage()
     storage.setItem(STORAGE_KEYS.history, '{')
     storage.setItem(STORAGE_KEYS.stats, JSON.stringify({ sessions: -1, totalDetections: 2 }))
-    storage.setItem(STORAGE_KEYS.challenge, JSON.stringify({ score: 0, completed: {}, unlockedLevel: 4 }))
     storage.setItem(STORAGE_KEYS.settings, JSON.stringify({ lang: 'fr', extra: true }))
     const state = readState(storage)
     expect(state.history).toEqual([])
     expect(state.stats).toEqual({ sessions: 0, totalDetections: 0 })
-    expect(state.challenge.unlockedLevel).toBe(1)
     expect(state.settings).toEqual({ lang: 'en', confidence: 0.55 })
     expect(state.issue).toBe('corrupt')
   })

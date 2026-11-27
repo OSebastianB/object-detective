@@ -4,13 +4,11 @@ import {
   emptyState,
   readState,
   strongerIssue,
-  writeChallenge,
   writeHistory,
   writeSettings,
   writeStats,
 } from '../services/storageService.ts'
 import type { StoredState, WriteResult } from '../services/storageService.ts'
-import type { ChallengeProgress } from '../types/challenge.ts'
 import type { HistoryEntry, Stats } from '../types/history.ts'
 import type { Lang, Settings } from '../types/object.ts'
 
@@ -51,14 +49,6 @@ function persistSettings(settings: Settings): void {
 function persistStats(stats: Stats): void {
   const storage = browserStorage()
   const result = storage ? writeStats(storage, stats) : { ok: false as const, issue: 'not-saved' as const }
-  applyWrite(result)
-}
-
-function persistChallenge(challenge: ChallengeProgress): void {
-  const storage = browserStorage()
-  const result = storage
-    ? writeChallenge(storage, challenge)
-    : { ok: false as const, issue: 'not-saved' as const }
   applyWrite(result)
 }
 
@@ -103,10 +93,6 @@ export function useLocalStorage() {
     setHistoryAndStats([], { sessions: 0, totalDetections: 0 })
   }
 
-  const setChallenge = (challenge: ChallengeProgress) => {
-    persistChallenge(challenge)
-  }
-
   return {
     ...state,
     setLang,
@@ -114,6 +100,5 @@ export function useLocalStorage() {
     setHistoryAndStats,
     setStats,
     clearHistoryAndStats,
-    setChallenge,
   }
 }
