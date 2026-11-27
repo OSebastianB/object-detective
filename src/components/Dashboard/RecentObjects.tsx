@@ -1,0 +1,40 @@
+import { categoryOf } from '../../data/categories.ts'
+import { formatClassName, formatScore, formatTimestamp } from '../../lib/format.ts'
+import type { HistoryEntry } from '../../types/history.ts'
+import { Card } from '../ui/Card.tsx'
+
+export function RecentObjects({ entries }: { entries: readonly HistoryEntry[] }) {
+  return (
+    <section className="flex flex-col gap-3" aria-labelledby="recent-heading">
+      <h2 id="recent-heading" className="text-lg font-medium">
+        Recent objects
+      </h2>
+      {entries.length === 0 ? (
+        <Card>
+          <p className="font-medium">No objects yet.</p>
+          <p className="mt-1 text-sm text-muted">Detections saved while scanning will show up here.</p>
+        </Card>
+      ) : (
+        <ul className="flex flex-col gap-3">
+          {entries.map((entry) => (
+            <li key={`${entry.className}-${entry.lastSeenAt}`}>
+              <Card>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="font-medium">{formatClassName(entry.className)}</h3>
+                    <p className="text-sm text-muted">{categoryOf(entry.className)}</p>
+                  </div>
+                  <p className="shrink-0 text-sm font-medium text-accent">{formatScore(entry.lastScore)}</p>
+                </div>
+                <p className="mt-3 text-sm text-muted">
+                  Last seen {formatTimestamp(entry.lastSeenAt)} · Best {formatScore(entry.bestScore)} · {entry.count}{' '}
+                  {entry.count === 1 ? 'time' : 'times'}
+                </p>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}

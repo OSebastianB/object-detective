@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@keyframes scan-line {
+  0%,
+  100% {
+    top: 12%;
+  }
+  50% {
+    top: 78%;
+  }
+}
+
+@keyframes box-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --color-background: #101110;
+  --color-surface: #191b19;
+  --color-accent: #c6f36a;
+  --color-foreground: #f2f3ee;
+  --color-muted: #9a9f96;
+  --color-danger: #ff7a70;
+  --shadow-glow: 0 0 14px color-mix(in srgb, var(--color-accent) 45%, transparent);
+  --animate-scan-line: scan-line 2.8s ease-in-out infinite;
+  --animate-box-pulse: box-pulse 2.8s ease-in-out infinite;
+}
+
+@utility bg-scan-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-muted) 28%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-muted) 28%, transparent) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    color: var(--color-foreground);
+  }
+}
