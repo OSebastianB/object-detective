@@ -20,6 +20,21 @@
   }
 }
 
+@keyframes challenge-success {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(0.5rem);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --color-background: #101110;
@@ -31,6 +46,7 @@
   --shadow-glow: 0 0 14px color-mix(in srgb, var(--color-accent) 45%, transparent);
   --animate-scan-line: scan-line 2.8s ease-in-out infinite;
   --animate-box-pulse: box-pulse 2.8s ease-in-out infinite;
+  --animate-challenge-success: challenge-success 0.45s ease-out both;
 }
 
 @utility bg-scan-grid {
