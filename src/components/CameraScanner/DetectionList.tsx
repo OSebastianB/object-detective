@@ -1,5 +1,4 @@
 import { classDisplayName } from '../../data/classNames.ts'
-import { categoryOf } from '../../data/categories.ts'
 import { formatScore } from '../../lib/format.ts'
 import type { Detection } from '../../types/detection.ts'
 import type { Lang } from '../../types/object.ts'
@@ -27,16 +26,7 @@ export function DetectionList({ detections, active, lang, selected, onSelect }: 
       aria-label="Detection results"
     >
       <h2 className="text-sm font-medium text-foreground">Detected objects</h2>
-      <p className="mt-1 text-xs text-muted">Tap a box or a row to select it. Selection keeps the class and score.</p>
-
-      {selected ? (
-        <div className="mt-3 rounded-xl border border-accent/40 bg-accent/10 px-3 py-2 text-sm">
-          <p className="font-medium text-foreground">
-            {classDisplayName(selected.className, lang)} · {formatScore(selected.score)}
-          </p>
-          <p className="mt-0.5 text-xs text-muted">{categoryOf(selected.className)} · frozen selection</p>
-        </div>
-      ) : null}
+      <p className="mt-1 text-xs text-muted">Tap a box or a row to open object information. Selection keeps the class and score.</p>
 
       {detections.length === 0 ? (
         <p className="mt-3 text-sm text-muted">No objects above the confidence threshold.</p>

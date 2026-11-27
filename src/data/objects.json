@@ -1,0 +1,362 @@
+{
+  "person": {
+    "name": { "en": "Person", "id": "Orang" },
+    "description": {
+      "en": "A human being detected as a general person class. This app only reports the COCO category and never tries to identify who someone is.",
+      "id": "Manusia yang terdeteksi sebagai kelas person secara umum. Aplikasi ini hanya melaporkan kategori COCO dan tidak mencoba mengidentifikasi siapa orang tersebut."
+    },
+    "uses": {
+      "en": "Used in demos of pedestrian detection, accessibility cues, and classroom computer-vision examples — not for identification.",
+      "id": "Dipakai pada demo deteksi pejalan kaki, petunjuk aksesibilitas, dan contoh computer vision di kelas — bukan untuk identifikasi."
+    },
+    "funFact": {
+      "en": "Humans worldwide share about 99.9% of their DNA sequence; tiny differences still make each person unique.",
+      "id": "Manusia di seluruh dunia berbagi sekitar 99,9% urutan DNA; perbedaan kecil tetap membuat setiap orang unik."
+    }
+  },
+  "bottle": {
+    "name": { "en": "Bottle", "id": "Botol" },
+    "description": {
+      "en": "A container, often plastic or glass, used to hold liquids such as water, drinks, or household fluids.",
+      "id": "Wadah, biasanya plastik atau kaca, untuk menyimpan cairan seperti air, minuman, atau cairan rumah tangga."
+    },
+    "uses": {
+      "en": "Carrying and storing beverages, oils, cleaners, and other liquids for transport or everyday use.",
+      "id": "Membawa dan menyimpan minuman, minyak, pembersih, dan cairan lain untuk transportasi atau kebutuhan sehari-hari."
+    },
+    "funFact": {
+      "en": "The PET plastic beverage bottle was patented in 1973 and is commonly recycled into fiber and new packaging.",
+      "id": "Botol minuman plastik PET dipatenkan pada 1973 dan sering didaur ulang menjadi serat serta kemasan baru."
+    }
+  },
+  "cup": {
+    "name": { "en": "Cup", "id": "Cangkir" },
+    "description": {
+      "en": "A small open vessel for drinking, typically ceramic, glass, plastic, or paper.",
+      "id": "Wadah minum terbuka yang kecil, biasanya keramik, kaca, plastik, atau kertas."
+    },
+    "uses": {
+      "en": "Serving hot or cold drinks at home, cafés, offices, and events.",
+      "id": "Menyajikan minuman panas atau dingin di rumah, kafe, kantor, dan acara."
+    },
+    "funFact": {
+      "en": "Many disposable paper cups include a thin plastic lining that makes them harder to recycle than plain paper.",
+      "id": "Banyak cangkir kertas sekali pakai memiliki lapisan plastik tipis sehingga lebih sulit didaur ulang daripada kertas biasa."
+    }
+  },
+  "fork": {
+    "name": { "en": "Fork", "id": "Garpu" },
+    "description": {
+      "en": "A hand utensil with tines used to spear or lift food while eating.",
+      "id": "Alat makan bergigi yang dipakai untuk menusuk atau mengangkat makanan saat makan."
+    },
+    "uses": {
+      "en": "Eating meals, serving food, and handling items that are awkward to pick up by hand.",
+      "id": "Makan, menyajikan makanan, dan menangani benda yang sulit diambil dengan tangan."
+    },
+    "funFact": {
+      "en": "Table forks became common in parts of Western Europe only after the 16th and 17th centuries.",
+      "id": "Garpu makan baru umum di sebagian Eropa Barat setelah abad ke-16 dan ke-17."
+    }
+  },
+  "spoon": {
+    "name": { "en": "Spoon", "id": "Sendok" },
+    "description": {
+      "en": "A utensil with a shallow bowl and handle for scooping liquids and soft foods.",
+      "id": "Alat makan dengan mangkuk dangkal dan gagang untuk menyendok cairan serta makanan lembut."
+    },
+    "uses": {
+      "en": "Eating soups and cereals, measuring ingredients, and stirring drinks or batters.",
+      "id": "Makan sup dan sereal, menakar bahan, serta mengaduk minuman atau adonan."
+    },
+    "funFact": {
+      "en": "Spoons are among the oldest eating tools; archaeological finds include spoons carved thousands of years ago.",
+      "id": "Sendok termasuk alat makan tertua; temuan arkeologi mencakup sendok yang diukir ribuan tahun lalu."
+    }
+  },
+  "banana": {
+    "name": { "en": "Banana", "id": "Pisang" },
+    "description": {
+      "en": "An elongated tropical fruit with a soft interior and a peel that is usually yellow when ripe.",
+      "id": "Buah tropis memanjang dengan isi lembut dan kulit yang biasanya kuning saat matang."
+    },
+    "uses": {
+      "en": "Eaten fresh, blended into drinks, baked into desserts, and used as a quick source of carbohydrates.",
+      "id": "Dimakan segar, diblender menjadi minuman, dipanggang jadi dessert, dan dipakai sebagai sumber karbohidrat cepat."
+    },
+    "funFact": {
+      "en": "Botanically, bananas are berries, and the Cavendish variety dominates much of the global export trade.",
+      "id": "Secara botani pisang adalah berry, dan varietas Cavendish mendominasi sebagian besar perdagangan ekspor global."
+    }
+  },
+  "apple": {
+    "name": { "en": "Apple", "id": "Apel" },
+    "description": {
+      "en": "A round pome fruit grown on apple trees, eaten fresh or processed into juice, sauce, and baked goods.",
+      "id": "Buah pome bulat dari pohon apel, dimakan segar atau diolah menjadi jus, saus, dan kue."
+    },
+    "uses": {
+      "en": "Snacking, cooking, cider and juice production, and teaching basic fruit classification.",
+      "id": "Camilan, memasak, produksi sari buah dan cider, serta pembelajaran klasifikasi buah dasar."
+    },
+    "funFact": {
+      "en": "Thousands of apple cultivars are grown worldwide, differing in color, sweetness, and storage life.",
+      "id": "Ribuan kultivar apel dibudidayakan di dunia, berbeda warna, rasa manis, dan daya simpan."
+    }
+  },
+  "chair": {
+    "name": { "en": "Chair", "id": "Kursi" },
+    "description": {
+      "en": "A seat for one person, usually with a backrest and sometimes armrests.",
+      "id": "Tempat duduk untuk satu orang, biasanya dengan sandaran dan kadang sandaran tangan."
+    },
+    "uses": {
+      "en": "Sitting at desks, tables, and waiting areas in homes, schools, and workplaces.",
+      "id": "Duduk di meja kerja, meja makan, dan ruang tunggu di rumah, sekolah, serta tempat kerja."
+    },
+    "funFact": {
+      "en": "Ergonomic chair design often draws on research about seated posture and load on the spine.",
+      "id": "Desain kursi ergonomis sering merujuk penelitian tentang postur duduk dan beban pada tulang belakang."
+    }
+  },
+  "couch": {
+    "name": { "en": "Couch", "id": "Sofa" },
+    "description": {
+      "en": "An upholstered seat for more than one person, also called a sofa.",
+      "id": "Tempat duduk berlapis kain untuk lebih dari satu orang, disebut juga sofa."
+    },
+    "uses": {
+      "en": "Relaxing, social seating in living rooms, and informal meeting spaces.",
+      "id": "Bersantai, duduk bersama di ruang tamu, dan area pertemuan informal."
+    },
+    "funFact": {
+      "en": "Upholstered sofas became widespread household furniture in Europe during the 17th and 18th centuries.",
+      "id": "Sofa berlapis kain menjadi perabot rumah tangga yang umum di Eropa pada abad ke-17 dan ke-18."
+    }
+  },
+  "potted plant": {
+    "name": { "en": "Potted Plant", "id": "Tanaman Pot" },
+    "description": {
+      "en": "A plant grown in a container of soil or growing medium rather than planted directly in the ground.",
+      "id": "Tanaman yang ditanam dalam wadah berisi tanah atau media tanam, bukan langsung di tanah."
+    },
+    "uses": {
+      "en": "Indoor decoration, teaching plant care, and keeping greenery where garden soil is unavailable.",
+      "id": "Dekorasi indoor, pembelajaran merawat tanaman, dan menjaga kehijauan saat lahan kebun tidak tersedia."
+    },
+    "funFact": {
+      "en": "Through transpiration, indoor plants can raise humidity in the immediate air around their leaves.",
+      "id": "Melalui transpirasi, tanaman indoor dapat meningkatkan kelembapan udara di sekitar daunnya."
+    }
+  },
+  "dining table": {
+    "name": { "en": "Dining Table", "id": "Meja Makan" },
+    "description": {
+      "en": "A table designed for serving and eating meals, often seating several people.",
+      "id": "Meja yang dirancang untuk menyajikan dan menyantap makanan, sering untuk beberapa orang."
+    },
+    "uses": {
+      "en": "Family meals, restaurants, meetings, and as a shared workspace when needed.",
+      "id": "Makan bersama, restoran, rapat, dan ruang kerja bersama bila diperlukan."
+    },
+    "funFact": {
+      "en": "Across many cultures, a shared dining table has long been a social center of household life.",
+      "id": "Di banyak budaya, meja makan bersama sejak lama menjadi pusat sosial kehidupan rumah tangga."
+    }
+  },
+  "tv": {
+    "name": { "en": "TV", "id": "TV" },
+    "description": {
+      "en": "A television display that receives broadcast, cable, or streamed video for viewing.",
+      "id": "Layar televisi yang menerima siaran, kabel, atau video streaming untuk ditonton."
+    },
+    "uses": {
+      "en": "Watching news, entertainment, education content, and connecting game consoles or media players.",
+      "id": "Menonton berita, hiburan, konten edukasi, serta menghubungkan konsol game atau pemutar media."
+    },
+    "funFact": {
+      "en": "Public television broadcasting expanded widely between the 1930s and 1950s, depending on the country.",
+      "id": "Siaran televisi publik berkembang luas antara 1930-an dan 1950-an, tergantung negaranya."
+    }
+  },
+  "laptop": {
+    "name": { "en": "Laptop", "id": "Laptop" },
+    "description": {
+      "en": "A portable personal computer with an integrated screen, keyboard, and battery.",
+      "id": "Komputer pribadi portabel dengan layar, keyboard, dan baterai terintegrasi."
+    },
+    "uses": {
+      "en": "Work, study, communication, media, and running local tools such as this object-detection demo.",
+      "id": "Kerja, belajar, komunikasi, media, dan menjalankan alat lokal seperti demo deteksi objek ini."
+    },
+    "funFact": {
+      "en": "A laptop combines compute, display, storage, and input into one clamshell device meant for mobile use.",
+      "id": "Laptop menggabungkan komputasi, layar, penyimpanan, dan input dalam satu perangkat lipat untuk pemakaian mobile."
+    }
+  },
+  "mouse": {
+    "name": { "en": "Mouse", "id": "Mouse" },
+    "description": {
+      "en": "A pointing device that moves a cursor on screen, usually via optical sensing or a trackball.",
+      "id": "Perangkat penunjuk yang menggerakkan kursor di layar, biasanya lewat sensor optik atau trackball."
+    },
+    "uses": {
+      "en": "Navigating graphical interfaces, selecting objects, and precise control in design or office software.",
+      "id": "Menavigasi antarmuka grafis, memilih objek, dan kontrol presisi pada perangkat lunak desain atau perkantoran."
+    },
+    "funFact": {
+      "en": "Douglas Engelbart publicly demonstrated the computer mouse in 1968 as part of an interactive computing demo.",
+      "id": "Douglas Engelbart mendemonstrasikan mouse komputer secara publik pada 1968 dalam demo komputasi interaktif."
+    }
+  },
+  "remote": {
+    "name": { "en": "Remote", "id": "Remote" },
+    "description": {
+      "en": "A handheld controller that sends signals to operate a TV, media player, or similar device from a distance.",
+      "id": "Pengendali genggam yang mengirim sinyal untuk mengoperasikan TV, pemutar media, atau perangkat serupa dari jarak jauh."
+    },
+    "uses": {
+      "en": "Changing channels, adjusting volume, navigating menus, and powering devices on or off.",
+      "id": "Mengganti saluran, mengatur volume, menavigasi menu, serta menyalakan atau mematikan perangkat."
+    },
+    "funFact": {
+      "en": "Infrared remotes usually need a clear line of sight to the receiver on the device.",
+      "id": "Remote inframerah biasanya membutuhkan garis pandang jelas ke penerima pada perangkat."
+    }
+  },
+  "keyboard": {
+    "name": { "en": "Keyboard", "id": "Keyboard" },
+    "description": {
+      "en": "An input device with keys for typing text and issuing commands to a computer.",
+      "id": "Perangkat input ber-tombol untuk mengetik teks dan memberi perintah ke komputer."
+    },
+    "uses": {
+      "en": "Writing documents, coding, shortcuts, and general text entry on desktops and laptops.",
+      "id": "Menulis dokumen, coding, pintasan, dan entri teks umum pada desktop serta laptop."
+    },
+    "funFact": {
+      "en": "The QWERTY layout dates to 19th-century typewriters and remains common on computer keyboards.",
+      "id": "Tata letak QWERTY berasal dari mesin tik abad ke-19 dan tetap umum pada keyboard komputer."
+    }
+  },
+  "cell phone": {
+    "name": { "en": "Cell Phone", "id": "Ponsel" },
+    "description": {
+      "en": "A portable phone that connects to cellular networks; modern models are usually smartphones.",
+      "id": "Telepon portabel yang terhubung ke jaringan seluler; model modern biasanya smartphone."
+    },
+    "uses": {
+      "en": "Calls, messaging, cameras, navigation, and running web apps when a network is available.",
+      "id": "Panggilan, pesan, kamera, navigasi, dan menjalankan aplikasi web saat jaringan tersedia."
+    },
+    "funFact": {
+      "en": "Smartphones combine cellular radios with general-purpose computing, sensors, and app platforms.",
+      "id": "Smartphone menggabungkan radio seluler dengan komputasi serbaguna, sensor, dan platform aplikasi."
+    }
+  },
+  "book": {
+    "name": { "en": "Book", "id": "Buku" },
+    "description": {
+      "en": "A bound set of written or printed pages used to store and share information or stories.",
+      "id": "Kumpulan halaman tertulis atau tercetak yang dijilid untuk menyimpan dan berbagi informasi atau cerita."
+    },
+    "uses": {
+      "en": "Reading, study, reference, and preserving literature or technical knowledge.",
+      "id": "Membaca, belajar, referensi, serta menyimpan sastra atau pengetahuan teknis."
+    },
+    "funFact": {
+      "en": "Bound codices largely replaced scrolls for everyday reading in late antiquity.",
+      "id": "Kodeks berjilid sebagian besar menggantikan gulungan untuk bacaan sehari-hari pada akhir zaman kuno."
+    }
+  },
+  "clock": {
+    "name": { "en": "Clock", "id": "Jam" },
+    "description": {
+      "en": "A timekeeping device that shows hours and minutes, analog or digital.",
+      "id": "Perangkat penunjuk waktu yang menampilkan jam dan menit, analog atau digital."
+    },
+    "uses": {
+      "en": "Scheduling, alarms, coordinating activities, and displaying time in rooms or devices.",
+      "id": "Penjadwalan, alarm, mengoordinasikan aktivitas, dan menampilkan waktu di ruangan atau perangkat."
+    },
+    "funFact": {
+      "en": "Mechanical clocks became more common in Europe from the late Middle Ages onward.",
+      "id": "Jam mekanis menjadi lebih umum di Eropa sejak akhir Abad Pertengahan."
+    }
+  },
+  "backpack": {
+    "name": { "en": "Backpack", "id": "Ransel" },
+    "description": {
+      "en": "A bag with shoulder straps designed to be carried on the back.",
+      "id": "Tas dengan tali bahu yang dirancang untuk dibawa di punggung."
+    },
+    "uses": {
+      "en": "Carrying books, gear, groceries, or travel items while keeping hands free.",
+      "id": "Membawa buku, perlengkapan, belanjaan, atau barang perjalanan sambil tangan tetap bebas."
+    },
+    "funFact": {
+      "en": "Framed hiking backpacks became popular in the 20th century for carrying heavier loads outdoors.",
+      "id": "Ransel hiking berangka menjadi populer pada abad ke-20 untuk membawa beban lebih berat di luar ruangan."
+    }
+  },
+  "bicycle": { "name": { "en": "Bicycle", "id": "Sepeda" } },
+  "car": { "name": { "en": "Car", "id": "Mobil" } },
+  "motorcycle": { "name": { "en": "Motorcycle", "id": "Motor" } },
+  "airplane": { "name": { "en": "Airplane", "id": "Pesawat" } },
+  "bus": { "name": { "en": "Bus", "id": "Bus" } },
+  "train": { "name": { "en": "Train", "id": "Kereta" } },
+  "truck": { "name": { "en": "Truck", "id": "Truk" } },
+  "boat": { "name": { "en": "Boat", "id": "Perahu" } },
+  "traffic light": { "name": { "en": "Traffic Light", "id": "Lampu Lalu Lintas" } },
+  "fire hydrant": { "name": { "en": "Fire Hydrant", "id": "Hidran" } },
+  "stop sign": { "name": { "en": "Stop Sign", "id": "Rambu Stop" } },
+  "parking meter": { "name": { "en": "Parking Meter", "id": "Meteran Parkir" } },
+  "bench": { "name": { "en": "Bench", "id": "Bangku" } },
+  "bird": { "name": { "en": "Bird", "id": "Burung" } },
+  "cat": { "name": { "en": "Cat", "id": "Kucing" } },
+  "dog": { "name": { "en": "Dog", "id": "Anjing" } },
+  "horse": { "name": { "en": "Horse", "id": "Kuda" } },
+  "sheep": { "name": { "en": "Sheep", "id": "Domba" } },
+  "cow": { "name": { "en": "Cow", "id": "Sapi" } },
+  "elephant": { "name": { "en": "Elephant", "id": "Gajah" } },
+  "bear": { "name": { "en": "Bear", "id": "Beruang" } },
+  "zebra": { "name": { "en": "Zebra", "id": "Zebra" } },
+  "giraffe": { "name": { "en": "Giraffe", "id": "Jerapah" } },
+  "umbrella": { "name": { "en": "Umbrella", "id": "Payung" } },
+  "handbag": { "name": { "en": "Handbag", "id": "Tas Tangan" } },
+  "tie": { "name": { "en": "Tie", "id": "Dasi" } },
+  "suitcase": { "name": { "en": "Suitcase", "id": "Koper" } },
+  "frisbee": { "name": { "en": "Frisbee", "id": "Frisbee" } },
+  "skis": { "name": { "en": "Skis", "id": "Ski" } },
+  "snowboard": { "name": { "en": "Snowboard", "id": "Papan Seluncur Salju" } },
+  "sports ball": { "name": { "en": "Sports Ball", "id": "Bola Olahraga" } },
+  "kite": { "name": { "en": "Kite", "id": "Layang-layang" } },
+  "baseball bat": { "name": { "en": "Baseball Bat", "id": "Pemukul Baseball" } },
+  "baseball glove": { "name": { "en": "Baseball Glove", "id": "Sarung Tangan Baseball" } },
+  "skateboard": { "name": { "en": "Skateboard", "id": "Papan Seluncur" } },
+  "surfboard": { "name": { "en": "Surfboard", "id": "Papan Selancar" } },
+  "tennis racket": { "name": { "en": "Tennis Racket", "id": "Raket Tenis" } },
+  "wine glass": { "name": { "en": "Wine Glass", "id": "Gelas Anggur" } },
+  "knife": { "name": { "en": "Knife", "id": "Pisau" } },
+  "bowl": { "name": { "en": "Bowl", "id": "Mangkuk" } },
+  "sandwich": { "name": { "en": "Sandwich", "id": "Sandwich" } },
+  "orange": { "name": { "en": "Orange", "id": "Jeruk" } },
+  "broccoli": { "name": { "en": "Broccoli", "id": "Brokoli" } },
+  "carrot": { "name": { "en": "Carrot", "id": "Wortel" } },
+  "hot dog": { "name": { "en": "Hot Dog", "id": "Hot Dog" } },
+  "pizza": { "name": { "en": "Pizza", "id": "Pizza" } },
+  "donut": { "name": { "en": "Donut", "id": "Donat" } },
+  "cake": { "name": { "en": "Cake", "id": "Kue" } },
+  "bed": { "name": { "en": "Bed", "id": "Tempat Tidur" } },
+  "toilet": { "name": { "en": "Toilet", "id": "Toilet" } },
+  "microwave": { "name": { "en": "Microwave", "id": "Microwave" } },
+  "oven": { "name": { "en": "Oven", "id": "Oven" } },
+  "toaster": { "name": { "en": "Toaster", "id": "Pemanggang Roti" } },
+  "sink": { "name": { "en": "Sink", "id": "Wastafel" } },
+  "refrigerator": { "name": { "en": "Refrigerator", "id": "Kulkas" } },
+  "vase": { "name": { "en": "Vase", "id": "Vas" } },
+  "scissors": { "name": { "en": "Scissors", "id": "Gunting" } },
+  "teddy bear": { "name": { "en": "Teddy Bear", "id": "Boneka Beruang" } },
+  "hair drier": { "name": { "en": "Hair Drier", "id": "Pengering Rambut" } },
+  "toothbrush": { "name": { "en": "Toothbrush", "id": "Sikat Gigi" } }
+}

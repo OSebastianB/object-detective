@@ -10,6 +10,7 @@ import {
   DetectionOverlay,
   type DetectionSelection,
 } from '../DetectionOverlay/DetectionOverlay.tsx'
+import { ObjectInfoCard } from '../ObjectInfoCard/ObjectInfoCard.tsx'
 import { CameraControls } from './CameraControls.tsx'
 import { ConfidenceSlider } from './ConfidenceSlider.tsx'
 import { DetectionList } from './DetectionList.tsx'
@@ -186,6 +187,10 @@ export function CameraScanner({
           onRetryCamera={onRetryCamera}
           onRetryModel={onRetryModel}
         />
+
+        {selected ? (
+          <ObjectInfoCard selection={selected} lang={lang} onClose={() => onSelect(null)} />
+        ) : null}
 
         <DetectionList
           detections={detections}
