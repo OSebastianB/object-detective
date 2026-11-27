@@ -1,7 +1,17 @@
 import { useEffect, useState } from 'react'
 import { clampConfidence } from '../lib/confidence.ts'
-import { emptyState, readState, strongerIssue, writeSettings } from '../services/storageService.ts'
-import type { StoredState } from '../services/storageService.ts'
+import {
+  emptyState,
+  readState,
+  strongerIssue,
+  writeChallenge,
+  writeHistory,
+  writeSettings,
+  writeStats,
+} from '../services/storageService.ts'
+import type { StoredState, WriteResult } from '../services/storageService.ts'
+import type { ChallengeProgress } from '../types/challenge.ts'
+import type { HistoryEntry, Stats } from '../types/history.ts'
 import type { Lang, Settings } from '../types/object.ts'
 
 const STORAGE_SYNC_EVENT = 'od-storage-sync'
@@ -27,11 +37,29 @@ function currentSettings(): Settings {
   return loadState().settings
 }
 
+function applyWrite(result: WriteResult): void {
+  writeIssue = result.ok ? null : 'not-saved'
+  window.dispatchEvent(new Event(STORAGE_SYNC_EVENT))
+}
+
 function persistSettings(settings: Settings): void {
   const storage = browserStorage()
   const result = storage ? writeSettings(storage, settings) : { ok: false as const, issue: 'not-saved' as const }
-  writeIssue = result.ok ? null : 'not-saved'
-  window.dispatchEvent(new Event(STORAGE_SYNC_EVENT))
+  applyWrite(result)
+}
+
+function persistStats(stats: Stats): void {
+  const storage = browserStorage()
+  const result = storage ? writeStats(storage, stats) : { ok: false as const, issue: 'not-saved' as const }
+  applyWrite(result)
+}
+
+function persistChallenge(challenge: ChallengeProgress): void {
+  const storage = browserStorage()
+  const result = storage
+    ? writeChallenge(storage, challenge)
+    : { ok: false as const, issue: 'not-saved' as const }
+  applyWrite(result)
 }
 
 export function useLocalStorage() {
@@ -55,5 +83,37 @@ export function useLocalStorage() {
     persistSettings({ ...currentSettings(), confidence: clampConfidence(confidence) })
   }
 
-  return { ...state, setLang, setConfidence }
+  const setHistoryAndStats = (history: readonly HistoryEntry[], stats: Stats) => {
+    const storage = browserStorage()
+    if (!storage) {
+      applyWrite({ ok: false, issue: 'not-saved' })
+      return
+    }
+    const historyResult = writeHistory(storage, history)
+    const statsResult = writeStats(storage, stats)
+    const ok = historyResult.ok && statsResult.ok
+    applyWrite(ok ? { ok: true } : { ok: false, issue: 'not-saved' })
+  }
+
+  const setStats = (stats: Stats) => {
+    persistStats(stats)
+  }
+
+  const clearHistoryAndStats = () => {
+    setHistoryAndStats([], { sessions: 0, totalDetections: 0 })
+  }
+
+  const setChallenge = (challenge: ChallengeProgress) => {
+    persistChallenge(challenge)
+  }
+
+  return {
+    ...state,
+    setLang,
+    setConfidence,
+    setHistoryAndStats,
+    setStats,
+    clearHistoryAndStats,
+    setChallenge,
+  }
 }

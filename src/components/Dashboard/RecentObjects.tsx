@@ -1,9 +1,11 @@
 import { categoryOf } from '../../data/categories.ts'
-import { formatClassName, formatScore, formatTimestamp } from '../../lib/format.ts'
+import { classDisplayName } from '../../data/classNames.ts'
+import { formatScore, formatTimestamp } from '../../lib/format.ts'
 import type { HistoryEntry } from '../../types/history.ts'
+import type { Lang } from '../../types/object.ts'
 import { Card } from '../ui/Card.tsx'
 
-export function RecentObjects({ entries }: { entries: readonly HistoryEntry[] }) {
+export function RecentObjects({ entries, lang }: { entries: readonly HistoryEntry[]; lang: Lang }) {
   return (
     <section className="flex flex-col gap-3" aria-labelledby="recent-heading">
       <h2 id="recent-heading" className="text-lg font-medium">
@@ -21,7 +23,7 @@ export function RecentObjects({ entries }: { entries: readonly HistoryEntry[] })
               <Card>
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="font-medium">{formatClassName(entry.className)}</h3>
+                    <h3 className="font-medium">{classDisplayName(entry.className, lang)}</h3>
                     <p className="text-sm text-muted">{categoryOf(entry.className)}</p>
                   </div>
                   <p className="shrink-0 text-sm font-medium text-accent">{formatScore(entry.lastScore)}</p>

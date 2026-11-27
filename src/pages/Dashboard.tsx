@@ -7,7 +7,7 @@ import { useLocalStorage } from '../hooks/useLocalStorage.ts'
 import { selectRecentHistory } from '../lib/recentHistory.ts'
 
 export function DashboardPage() {
-  const { history, stats } = useLocalStorage()
+  const { history, stats, settings } = useLocalStorage()
   const recent = selectRecentHistory(history)
 
   return (
@@ -26,7 +26,7 @@ export function DashboardPage() {
       </header>
       <HeroIllustration />
       <DetectionStats stats={stats} />
-      <RecentObjects entries={recent} />
+      <RecentObjects entries={recent} lang={settings.lang} />
     </main>
   )
 }

@@ -3,6 +3,7 @@ import { CameraScanner } from '../components/CameraScanner/CameraScanner.tsx'
 import { SnapshotPreview } from '../components/CameraScanner/SnapshotPreview.tsx'
 import type { DetectionSelection } from '../components/DetectionOverlay/DetectionOverlay.tsx'
 import { useCamera } from '../hooks/useCamera.ts'
+import { useHistoryRecorder } from '../hooks/useHistoryRecorder.ts'
 import { useLocalStorage } from '../hooks/useLocalStorage.ts'
 import { useObjectDetection } from '../hooks/useObjectDetection.ts'
 import { deriveScannerLabel } from '../lib/scannerStatus.ts'
@@ -10,13 +11,21 @@ import { checkCameraSupport } from '../services/cameraService.ts'
 import { captureSnapshot, type SnapshotResult } from '../services/snapshotService.ts'
 
 export function ScannerPage() {
-  const { settings, setConfidence } = useLocalStorage()
+  const { settings, setConfidence, history, stats, setHistoryAndStats, setStats } = useLocalStorage()
   const camera = useCamera()
   const [sessionActive, setSessionActive] = useState(false)
   const [selected, setSelected] = useState<DetectionSelection | null>(null)
   const [snapshot, setSnapshot] = useState<SnapshotResult | null>(null)
   const [capturing, setCapturing] = useState(false)
   const [captureError, setCaptureError] = useState<string | null>(null)
+
+  const { onInference, noteSessionReady, beginSession } = useHistoryRecorder({
+    enabled: sessionActive,
+    history,
+    stats,
+    persist: setHistoryAndStats,
+    persistStats: setStats,
+  })
 
   const {
     modelStatus,
@@ -33,7 +42,15 @@ export function ScannerPage() {
     wantModel: sessionActive,
     looping: sessionActive && camera.status === 'live',
     minScore: settings.confidence,
+    onInference,
   })
+
+  useEffect(() => {
+    if (!sessionActive) return
+    if (camera.status !== 'live') return
+    if (modelStatus !== 'ready') return
+    noteSessionReady()
+  }, [sessionActive, camera.status, modelStatus, noteSessionReady])
 
   const label = deriveScannerLabel(camera.status, modelStatus, detections.length > 0)
   const support = checkCameraSupport()
@@ -59,9 +76,10 @@ export function ScannerPage() {
     setSessionActive(true)
     setSelected(null)
     setCaptureError(null)
+    beginSession()
     clearDetections()
     startCamera()
-  }, [clearDetections, startCamera])
+  }, [beginSession, clearDetections, startCamera])
 
   const handleStop = useCallback(() => {
     setSessionActive(false)
@@ -91,17 +109,19 @@ export function ScannerPage() {
   const handleRetryCamera = useCallback(() => {
     setSessionActive(true)
     setSelected(null)
+    beginSession()
     clearDetections()
     retryCamera()
-  }, [clearDetections, retryCamera])
+  }, [beginSession, clearDetections, retryCamera])
 
   const handleRetryModel = useCallback(() => {
     setSessionActive(true)
+    beginSession()
     retryModel()
     if (cameraStatus === 'idle' || cameraStatus === 'error') {
       startCamera()
     }
-  }, [cameraStatus, retryModel, startCamera])
+  }, [beginSession, cameraStatus, retryModel, startCamera])
 
   const handleCapture = useCallback(() => {
     const video = camera.videoRef.current
@@ -148,7 +168,7 @@ export function ScannerPage() {
         <h1 className="text-2xl font-medium tracking-tight">AI Live Scanner</h1>
         <p className="text-sm text-muted">
           Bounding boxes stay aligned with the camera preview. Capture freezes a frame, runs one inference, then lets
-          you download or share a PNG — nothing is uploaded.
+          you download or share a PNG — nothing is uploaded. Confirmed detections are saved locally after three frames.
         </p>
       </header>
 

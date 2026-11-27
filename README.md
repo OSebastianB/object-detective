@@ -1,6 +1,6 @@
 # Object Detective
 
-Aplikasi web untuk pengenalan objek real-time. Fase 5 menambah database info objek (ID/EN), panel ObjectInfoCard, dan narasi SpeechSynthesis.
+Aplikasi web untuk pengenalan objek real-time. Fase 6 menambah Scan History (aturan 3 frame + jeda 5 detik), statistik sesi, dan halaman History dengan search/filter/sort.
 
 ## Menjalankan
 
@@ -30,16 +30,16 @@ Buka `http://localhost:5173`.
 4. Terima peringatan sertifikat self-signed.
 5. `http://<IP>` tidak bisa mengakses kamera — harus HTTPS.
 
-## Scanner (Fase 5)
+## Scanner & History (Fase 6)
 
 Kontrol: Start Scanning, Pause, Resume, Stop Camera, Switch Camera, Capture Snapshot, confidence slider (0.30–0.90, default 0.55, tersimpan).
 
 Overlay canvas memakai resolusi video asli, `object-fit` sama dengan preview (`cover` mobile / `contain` desktop). Label box dan info objek mengikuti bahasa ID/EN di pengaturan.
 
-Ketuk box atau baris hasil untuk membuka ObjectInfoCard (nama, kategori, confidence, deskripsi, kegunaan, fakta, Listen). 20 kelas punya konten lengkap; kelas lain memakai template generik berlabel "Generic information". Teks dari database lokal, bukan analisis AI terhadap benda di kamera.
+Ketuk box atau baris hasil untuk membuka ObjectInfoCard (nama, kategori, confidence, deskripsi, kegunaan, fakta, Listen). Listen memakai `SpeechSynthesis` dengan Play, Pause, Resume, Stop.
 
-Listen memakai `SpeechSynthesis` (`id-ID` / `en-US`) dengan Play, Pause (cancel + indeks kalimat), Resume, Stop. Audio berhenti saat panel ditutup, objek/bahasa diganti, atau pindah halaman.
+**Riwayat:** kelas dihitung setelah 3 inference berturut-turut; kelas yang sama baru dihitung lagi setelah hilang ≥ 5 detik; beberapa box kelas sama = satu. Sesi bertambah saat Start Scanning mencapai deteksi hidup (Pause/Resume/Switch tidak menambah). Data di LocalStorage (`od:v1:history`, `od:v1:stats`). Clear history menghapus riwayat + statistik, bukan progress Find It!.
 
-Snapshot: salin frame → satu inference lewat antrean yang sama → gambar box → pratinjau → Download PNG / Share bila didukung. Tidak diunggah dan tidak disimpan otomatis.
+Halaman History: search nama ID/EN, filter kategori, urutan terbaru/terbanyak, detail 20 sighting terakhir. Dashboard menampilkan total deteksi, sesi, dan 6 objek terakhir dari data yang sama.
 
 Frame kamera tidak dikirim ke jaringan.

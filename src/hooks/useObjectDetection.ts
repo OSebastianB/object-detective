@@ -25,6 +25,11 @@ export interface UseObjectDetectionOptions {
   /** When true, run the inference loop (camera live, not paused). */
   looping: boolean
   minScore: number
+  /**
+   * Called on every accepted inference (not UI-throttled).
+   * Used by history recording — must stay free of React setState storms.
+   */
+  onInference?: (detections: readonly Detection[], atMs: number) => void
 }
 
 export interface UseObjectDetectionResult {
@@ -45,6 +50,7 @@ export function useObjectDetection({
   wantModel,
   looping,
   minScore,
+  onInference,
 }: UseObjectDetectionOptions): UseObjectDetectionResult {
   const [modelStatus, setModelStatus] = useState<ModelStatus>('idle')
   const [loadPhase, setLoadPhase] = useState<ModelLoadPhase>('idle')
@@ -56,6 +62,7 @@ export function useObjectDetection({
   const generationRef = useRef(0)
   const minScoreRef = useRef(minScore)
   const loopingRef = useRef(looping)
+  const onInferenceRef = useRef(onInference)
   const lastUiUpdateRef = useRef(0)
   const rafRef = useRef<number | null>(null)
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -68,6 +75,10 @@ export function useObjectDetection({
   useEffect(() => {
     loopingRef.current = looping
   }, [looping])
+
+  useEffect(() => {
+    onInferenceRef.current = onInference
+  }, [onInference])
 
   const bumpGeneration = useCallback(() => {
     generationRef.current += 1
@@ -146,6 +157,7 @@ export function useObjectDetection({
 
     const publish = (next: Detection[]) => {
       detectionsRef.current = next
+      onInferenceRef.current?.(next, Date.now())
       const now = performance.now()
       if (now - lastUiUpdateRef.current < UI_UPDATE_INTERVAL_MS && next.length > 0) {
         return
