@@ -1,6 +1,6 @@
 # Object Detective
 
-Aplikasi web untuk pengenalan objek. Fase ini berisi kerangka aplikasi, navigasi, penyimpanan lokal, dan Dashboard. Halaman Scanner, History, Find It!, dan About belum dikerjakan.
+Aplikasi web untuk pengenalan objek. Fase ini berisi kerangka aplikasi, navigasi, penyimpanan lokal, Dashboard, dan kontrol kamera pada Scanner (belum ada deteksi AI).
 
 ## Menjalankan
 
@@ -16,14 +16,22 @@ Buka `http://localhost:5173`.
 | Script | Fungsi |
 |---|---|
 | `npm run dev` | Server pengembangan |
-| `npm run dev:phone` | HTTPS dan `--host`, untuk uji di ponsel nanti |
+| `npm run dev:phone` | HTTPS + `--host`, untuk uji kamera di ponsel |
 | `npm run lint` | oxlint |
 | `npm run test` | unit test |
 | `npm run build` | produksi ke `dist` |
 | `npm run preview` | pratinjau hasil build |
 
-## Dashboard
+## Uji kamera di smartphone
 
-Total deteksi, jumlah sesi, dan enam objek terakhir dibaca dari LocalStorage (`od:v1:history`, `od:v1:stats`). Jika belum ada data, yang tampil adalah keadaan kosong. Pilihan bahasa objek EN/ID disimpan di `od:v1:settings`.
+1. Laptop dan HP di Wi-Fi yang sama.
+2. Jalankan `npm run dev:phone`.
+3. Buka `https://<IP-laptop>:5173` di Chrome (Android) atau Safari (iPhone).
+4. Terima peringatan sertifikat self-signed.
+5. `http://<IP>` tidak bisa mengakses kamera — harus HTTPS.
 
-Belum ada kamera pada fase ini. Frame tidak dikirim ke jaringan.
+## Scanner (Fase 2)
+
+Kontrol: Start Scanning, Pause, Resume, Stop Camera, Switch Camera. Kamera tidak aktif sebelum Start. Saat tab disembunyikan / layar dikunci / pindah halaman, semua track dihentikan.
+
+Belum ada model AI pada fase ini. Frame tidak dikirim ke jaringan.
